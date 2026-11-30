@@ -38,7 +38,7 @@ namespace Apex.Catering.Data
 
             builder.Entity<FoodBooking>()
                 .HasOne(fb => fb.Menu)
-                .WithMany(m => m.FoodBookings)            
+                .WithMany(m => m.FoodBookings)
                 .HasForeignKey(fb => fb.MenuId)
                 .OnDelete(DeleteBehavior.Restrict);
 
