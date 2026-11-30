@@ -16,6 +16,10 @@ namespace Apex.Catering.Controllers
         }
 
         // GET: api/Menus
+        /// <summary>
+        /// Retrieves all menus.
+        /// </summary>
+        /// <returns>An <see cref="ActionResult{T}"/> containing the menus.</returns>
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Menu>>> GetMenus()
         {
@@ -23,6 +27,11 @@ namespace Apex.Catering.Controllers
         }
 
         // GET: api/Menus/5
+        /// <summary>
+        /// Gets a menu by its Id.
+        /// </summary>
+        /// <param name="id">The identifier of the menu.</param>
+        /// <returns>The menu when found; otherwise, a not-found response.</returns>
         [HttpGet("{id}")]
         public async Task<ActionResult<Menu>> GetMenu(int id)
         {
@@ -36,6 +45,13 @@ namespace Apex.Catering.Controllers
         }
 
         // PUT: api/Menus/5
+        /// <summary>
+        ///Update a menu item in the Menu Table.
+        ///The item has to be esiiting in the table, otherwise it will throw an error.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="menu"></param>
+        /// <returns></returns>
         [HttpPut("{id}")]
         public async Task<IActionResult> PutMenu(int id, Menu menu)
         {
@@ -59,6 +75,12 @@ namespace Apex.Catering.Controllers
         }
 
         // POST: api/Menus
+        /// <summary>
+        /// Adding a new menu Item thoe the Menu table.
+        /// It will add an item to the table and auto generate an Id for the new item.
+        /// </summary>
+        /// <param name="menu"></param>
+        /// <returns></returns>
         [HttpPost]
         public async Task<ActionResult<Menu>> PostMenu(Menu menu)
         {
@@ -69,6 +91,12 @@ namespace Apex.Catering.Controllers
         }
 
         // DELETE: api/Menus/5
+        /// <summary>
+        /// This will delete a menu item from the menu table
+        /// It will delete all Menus associated with the same Id.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteMenu(int id)
         {

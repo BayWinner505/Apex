@@ -16,6 +16,10 @@ namespace Apex.Catering.Controllers
         }
 
         // GET: api/FoodItems
+        /// <summary>
+        /// Retrieves all Food itemsfrom the database 
+        /// </summary>
+        /// <returns></returns>
         [HttpGet]
         public async Task<ActionResult<IEnumerable<FoodItem>>> GetFoodItems()
         {
@@ -23,6 +27,11 @@ namespace Apex.Catering.Controllers
         }
 
         // GET: api/FoodItems/5
+        /// <summary>
+        /// get a foodItem by its Id.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         [HttpGet("{id}")]
         public async Task<ActionResult<FoodItem>> GetFoodItem(int id)
         {
@@ -36,6 +45,14 @@ namespace Apex.Catering.Controllers
         }
 
         // PUT: api/FoodItems/5
+        /// <summary>
+        /// Updates an existing food item.
+        /// It will update an exiting item in the food Item Table.
+        /// If not found, it will throw an error.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="foodItem"></param>
+        /// <returns></returns>
         [HttpPut("{id}")]
         public async Task<IActionResult> PutFoodItem(int id, FoodItem foodItem)
         {
@@ -59,6 +76,12 @@ namespace Apex.Catering.Controllers
         }
 
         // POST: api/FoodItems
+        /// <summary>
+        ///Creates a new Food Itmem in the FoodItem Table.
+        ///It will add a new item and auto-generate an Id for it.
+        /// </summary>
+        /// <param name="foodItem"></param>
+        /// <returns></returns>
         [HttpPost]
         public async Task<ActionResult<FoodItem>> PostFoodItem(FoodItem foodItem)
         {
@@ -69,6 +92,12 @@ namespace Apex.Catering.Controllers
         }
 
         // DELETE: api/FoodItems/5
+        /// <summary>
+        /// Deletes an item from the FoodItem table
+        /// It will delete all food items associated with the same Id.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteFoodItem(int id)
         {
