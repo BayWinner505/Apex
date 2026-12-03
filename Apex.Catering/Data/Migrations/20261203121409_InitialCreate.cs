@@ -2,8 +2,6 @@
 
 #nullable disable
 
-#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
-
 namespace Apex.Catering.Data.Migrations
 {
     /// <inheritdoc />
@@ -102,37 +100,6 @@ namespace Apex.Catering.Data.Migrations
                         principalTable: "MenuFoodItems",
                         principalColumns: new[] { "MenuId", "FoodItemId" },
                         onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.InsertData(
-                table: "FoodItems",
-                columns: new[] { "Id", "Description", "Name", "Price" },
-                values: new object[,]
-                {
-                    { 1, "A popular Indian dish made with marinated chicken cooked in a creamy tomato sauce.", "Chicken Tikka Masala", 12.99m },
-                    { 2, "A Russian dish made with sautéed pieces of beef served in a sauce with sour cream.", "Beef Stroganoff", 14.99m },
-                    { 3, "A quick and healthy dish made with a variety of fresh vegetables stir-fried in a savory sauce.", "Vegetable Stir Fry", 10.99m }
-                });
-
-            migrationBuilder.InsertData(
-                table: "Menus",
-                columns: new[] { "Id", "Name" },
-                values: new object[,]
-                {
-                    { 1, "Indian Cuisine" },
-                    { 2, "Russian Cuisine" },
-                    { 3, "Vegetarian Cuisine" }
-                });
-
-            migrationBuilder.InsertData(
-                table: "MenuFoodItems",
-                columns: new[] { "FoodItemId", "MenuId" },
-                values: new object[,]
-                {
-                    { 1, 1 },
-                    { 3, 1 },
-                    { 2, 2 },
-                    { 3, 3 }
                 });
 
             migrationBuilder.CreateIndex(

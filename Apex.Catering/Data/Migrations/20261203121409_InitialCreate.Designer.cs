@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Apex.Catering.Data.Migrations
 {
     [DbContext(typeof(BookingsDbContext))]
-    [Migration("20261123104142_InitialCreate")]
+    [Migration("20261203121409_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -61,29 +61,6 @@ namespace Apex.Catering.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("FoodItems");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Description = "A popular Indian dish made with marinated chicken cooked in a creamy tomato sauce.",
-                            Name = "Chicken Tikka Masala",
-                            Price = 12.99m
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Description = "A Russian dish made with sautéed pieces of beef served in a sauce with sour cream.",
-                            Name = "Beef Stroganoff",
-                            Price = 14.99m
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Description = "A quick and healthy dish made with a variety of fresh vegetables stir-fried in a savory sauce.",
-                            Name = "Vegetable Stir Fry",
-                            Price = 10.99m
-                        });
                 });
 
             modelBuilder.Entity("Apex.Catering.Data.Menu", b =>
@@ -99,23 +76,6 @@ namespace Apex.Catering.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Menus");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = "Indian Cuisine"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "Russian Cuisine"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = "Vegetarian Cuisine"
-                        });
                 });
 
             modelBuilder.Entity("Apex.Catering.Data.MenuFoodItem", b =>
@@ -129,28 +89,6 @@ namespace Apex.Catering.Data.Migrations
                     b.HasKey("MenuId", "FoodItemId");
 
                     b.ToTable("MenuFoodItems");
-
-                    b.HasData(
-                        new
-                        {
-                            MenuId = 1,
-                            FoodItemId = 1
-                        },
-                        new
-                        {
-                            MenuId = 1,
-                            FoodItemId = 3
-                        },
-                        new
-                        {
-                            MenuId = 2,
-                            FoodItemId = 2
-                        },
-                        new
-                        {
-                            MenuId = 3,
-                            FoodItemId = 3
-                        });
                 });
 
             modelBuilder.Entity("FoodItemMenuFoodItem", b =>

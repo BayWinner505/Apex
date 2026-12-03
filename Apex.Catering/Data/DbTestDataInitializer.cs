@@ -49,7 +49,6 @@
                 new MenuFoodItem{ MenuId = 1 , FoodItemId = 7 },
                 new MenuFoodItem{ MenuId = 1 , FoodItemId = 6 },
                 new MenuFoodItem{ MenuId = 1 , FoodItemId = 11 },
-                new MenuFoodItem{ MenuId = 1 , FoodItemId = 7 },
                 new MenuFoodItem{ MenuId = 2 , FoodItemId = 1 },
                 new MenuFoodItem{ MenuId = 2 , FoodItemId = 2 },
                 new MenuFoodItem{ MenuId = 2 , FoodItemId = 3 },
